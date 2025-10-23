@@ -1,0 +1,561 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMEA CHATBOT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --color-deep-navy: #f5fbff;
+            --color-muted-navy: #1A3D63;
+            --color-accent-blue: #2d638d;
+            --color-pale-sky: #d1ebff;
+            --color-background-light: #F6FAFD;
+            --color-text-dark: #333;
+            --color-text-light: #fff;
+            --color-shadow: rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- BODY --- */
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-deep-navy);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- SPLASH SCREEN --- */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-background-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5em;
+            font-weight: 700;
+            z-index: 2000;
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        #splash-screen.hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+        }
+
+        /* Loader Words */
+        .loader-content {
+            background-color: var(--color-background-light);
+            padding: 1rem 2rem;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .loader {
+            font-weight: 600;
+            font-size: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .loader i {
+            color: var(--color-muted-navy);
+             font-size: 34px;
+
+        }
+
+        .words {
+            overflow: hidden;
+            height: 40px;
+            line-height: 40px;
+            position: relative;
+        }
+
+        .words::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(var(--color-background-light) 10%, transparent 30%, transparent 70%, var(--color-background-light) 90%);
+            z-index: 20;
+        }
+
+        .word {
+            display: block;
+            color: var(--color-accent-blue);
+            padding-left: 8px;
+            animation: spin_4991 4s infinite;
+            text-transform: capitalize;
+        }
+
+        @keyframes spin_4991 {
+
+            0%,
+            100% {
+                transform: translateY(0%);
+            }
+
+            18%,
+            20% {
+                transform: translateY(-100%);
+            }
+
+            38%,
+            40% {
+                transform: translateY(-200%);
+            }
+
+            58%,
+            60% {
+                transform: translateY(-300%);
+            }
+
+            78%,
+            80% {
+                transform: translateY(-400%);
+            }
+
+            98% {
+                transform: translateY(-500%);
+            }
+        }
+
+        /* --- CHATBOT CONTAINER --- */
+        #chatbot-container {
+            width: 420px;
+            max-width: 95%;
+            height: 600px;
+            max-height: 90vh;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px var(--color-shadow);
+            background: var(--color-background-light);
+            font-size: 14px;
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+
+        #chatbot-container.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Header */
+        #chat-header {
+            background: var(--color-muted-navy);
+            color: var(--color-text-light);
+            font-size: 1.3em;
+            font-weight: 700;
+            text-align: center;
+            padding: 18px;
+            border-bottom: 3px solid var(--color-accent-blue);
+        }
+
+        /* Chat Window */
+        #chat-window {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--color-background-light);
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-accent-blue) var(--color-background-light);
+        }
+        #chat-window img {
+    max-width: 100%;          /* Ensure image fits inside bubble */
+    height: auto;             /* Maintain aspect ratio */
+    border-radius: 12px;      /* Rounded corners */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* Subtle shadow */
+    margin-top: 8px;          /* Space from text */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* Hover effect */
+    cursor: pointer;          /* Indicate it can be clicked */
+}
+
+        #chat-window::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #chat-window::-webkit-scrollbar-thumb {
+            background-color: var(--color-accent-blue);
+            border-radius: 4px;
+        }
+
+        #chat-window::-webkit-scrollbar-track {
+            background-color: var(--color-background-light);
+        }
+
+        /* Message Bubbles */
+        .message-box {
+            max-width: 80%;
+            padding: 12px 18px;
+            border-radius: 25px;
+            word-wrap: break-word;
+            position: relative;
+            font-size: 0.95em;
+            line-height: 1.4;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        .message-box.pop-in {
+            animation: bubble-pop-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.27) forwards;
+        }
+
+        @keyframes bubble-pop-in {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .user-message {
+            background: var(--color-muted-navy);
+            color: var(--color-text-light);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 10px rgba(26, 61, 99, 0.2);
+        }
+
+        .bot-message {
+            background: var(--color-pale-sky);
+            color: var(--color-text-dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .bot-message a {
+            color: var(--color-muted-navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .bot-message a:hover {
+            text-decoration: underline;
+        }
+
+        /* Time */
+        .message-box .time {
+            font-size: 0.75em;
+            margin-top: 5px;
+        }
+
+        .user-message .time {
+            color: rgba(255, 255, 255, 0.7);
+            text-align: right;
+        }
+
+        .bot-message .time {
+            color: #777;
+            text-align: left;
+        }
+
+        /* Chat Input */
+        #chat-input-container {
+            display: flex;
+            flex-direction: column;
+            padding: 12px 16px;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            background: var(--color-background-light);
+            position: relative;
+        }
+
+        #chat-input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        #chat-message-input {
+            flex-grow: 1;
+            padding: 12px 16px;
+            border-radius: 50px;
+            border: 1px solid #cce0f0;
+            outline: none;
+            font-size: 0.95em;
+            background: #fff;
+            color: var(--color-text-dark);
+            transition: 0.3s;
+        }
+
+        #chat-message-input:focus {
+            border-color: var(--color-accent-blue);
+            box-shadow: 0 0 8px rgba(74, 127, 167, 0.4);
+        }
+
+        #chat-message-submit {
+            padding: 0 20px;
+            border-radius: 50px;
+            border: none;
+            background: var(--color-accent-blue);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 44px;
+            transition: 0.2s;
+        }
+
+        #chat-message-submit i {
+            font-size: 1.1em;
+        }
+
+        #chat-message-submit:hover {
+            background: #3b6686;
+            transform: translateY(-1px);
+        }
+
+        #chat-message-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Typing Indicator */
+        #typing-indicator {
+            font-style: italic;
+            color: var(--color-accent-blue);
+            margin: 5px 0 10px 10px;
+            height: 18px;
+            display: none;
+            align-items: center;
+        }
+
+        #typing-indicator .dot {
+            height: 8px;
+            width: 8px;
+            background: var(--color-accent-blue);
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 3px;
+            animation: dot-bounce 1s infinite ease-in-out;
+        }
+
+        #typing-indicator .dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        .dot:nth-child(3) {
+            animation-delay: 0s;
+        }
+
+        @keyframes dot-bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Suggestions */
+        #suggestion-box {
+            position: absolute;
+            bottom: 70px;
+            left: 16px;
+            right: 16px;
+            max-height: 180px;
+            overflow-y: auto;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 1001;
+        }
+
+        .suggestion-item {
+            padding: 12px 16px;
+            cursor: pointer;
+            font-size: 0.9em;
+            color: var(--color-text-dark);
+            border-bottom: 1px solid #f0f0f0;
+            transition: 0.2s;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-item:hover {
+            background: var(--color-background-light);
+            color: var(--color-accent-blue);
+        }
+
+        /* Responsive */
+        @media(max-width:500px) {
+            #chatbot-container {
+                width: 100%;
+                height: 100%;
+                border-radius: 0;
+            }
+
+            body {
+                padding: 0;
+            }
+
+            #chat-header {
+                border-radius: 0;
+            }
+
+            #suggestion-box {
+                bottom: 60px;
+                left: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Splash -->
+    <div id="splash-screen">
+        <div class="loader-content">
+            <div class="loader">
+                <p><i class="fa-solid fa-robot"></i> &nbsp;Loading KMEA Guide...</p>
+                <div class="words">
+                    <span class="word">Admissions</span>
+                    <span class="word">Departments</span>
+                    <span class="word">Campus Maps</span>
+                    <span class="word">Fee Structure</span>
+                    <span class="word">Initializing</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <div id="chatbot-container">
+        <div id="chat-header"><i class="fa-solid fa-robot"></i> &nbsp;KMEA Guide</div>
+        <div id="chat-window"></div>
+        <div id="chat-input-container">
+            <div id="suggestion-box"></div>
+            <div id="typing-indicator"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <div id="chat-input-row">
+                <input id="chat-message-input" type="text" placeholder="Ask your question..." autocomplete="off">
+                <button id="chat-message-submit" title="Send"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatWindow = document.querySelector('#chat-window');
+        const chatInput = document.querySelector('#chat-message-input');
+        const chatSubmit = document.querySelector('#chat-message-submit');
+        const typingIndicator = document.querySelector('#typing-indicator');
+        const suggestionBox = document.querySelector('#suggestion-box');
+        const splashScreen = document.getElementById('splash-screen');
+        const chatbotContainer = document.getElementById('chatbot-container');
+
+        let ALL_SUGGESTIONS = [];
+
+        // Splash and data load
+        window.addEventListener('DOMContentLoaded', () => {
+            fetch("{% static 'suggestions.json' %}")
+                .then(res => res.ok ? res.json() : Promise.reject(res.status))
+                .then(data => ALL_SUGGESTIONS = data)
+                .catch(err => console.error("Suggestions Load Error:", err));
+
+            setTimeout(() => {
+                splashScreen.classList.add('hidden');
+                setTimeout(() => {
+                    splashScreen.style.display = 'none';
+                    chatbotContainer.classList.add('active');
+                    chatInput.focus();
+                    setTimeout(() => displayMessage("👋 Welcome to **KMEA Guide**! Ask me anything about admissions, departments, or campus."), 600);
+                }, 800);
+            }, 2500);
+        });
+
+        // Utility
+        function getCurrentTime() { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+        function selectSuggestion(q) { chatInput.value = q; suggestionBox.style.display = 'none'; sendMessage(); }
+
+        // Display Message
+        function displayMessage(message, isUser = false, imageUrl = null, mapLink = null) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message-box ${isUser ? 'user-message' : 'bot-message'}`;
+            const textNode = document.createElement('div');
+            if (!isUser) { textNode.innerHTML = message.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>'); }
+            else textNode.textContent = message;
+            msgDiv.appendChild(textNode);
+
+            if (imageUrl) { const img = document.createElement('img'); img.src = imageUrl; img.className = 'bot-image'; img.onerror = () => img.style.display = 'none'; msgDiv.appendChild(img); }
+            if (mapLink && !isUser) {
+                const mapCard = document.createElement('div'); mapCard.className = 'map-link-card'; mapCard.onclick = () => window.open(mapLink, '_blank');
+                const thumb = document.createElement('img'); thumb.src = "https://placehold.co/40x40/B3CFE5/4A7FA7?text=MAP";
+                const text = document.createElement('div'); text.textContent = "📍 View Location on Map";
+                mapCard.appendChild(thumb); mapCard.appendChild(text); msgDiv.appendChild(mapCard);
+            }
+
+            const timeNode = document.createElement('div'); timeNode.textContent = getCurrentTime(); timeNode.className = 'time'; msgDiv.appendChild(timeNode);
+            chatWindow.appendChild(msgDiv);
+            setTimeout(() => msgDiv.classList.add('pop-in'), 10);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        // Suggestions
+        function showSuggestions() {
+            const query = chatInput.value.toLowerCase().trim();
+            suggestionBox.innerHTML = '';
+            if (!query) { suggestionBox.style.display = 'none'; return; }
+            const matches = ALL_SUGGESTIONS.filter(q => q.toLowerCase().includes(query)).slice(0, 5);
+            if (matches.length) {
+                matches.forEach(m => { const item = document.createElement('div'); item.className = 'suggestion-item'; item.textContent = m; item.onclick = () => selectSuggestion(m); suggestionBox.appendChild(item); });
+                suggestionBox.style.display = 'block';
+            } else suggestionBox.style.display = 'none';
+        }
+
+        // 🚀 Send message 
+        function sendMessage() {
+            const userMessage = chatInput.value.trim(); if (!userMessage) return; suggestionBox.style.display = 'none'; displayMessage(userMessage, true); typingIndicator.style.display = 'block'; chatInput.value = ''; chatInput.disabled = true; chatSubmit.disabled = true; fetch('/get_response/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ 'message': userMessage }) }).then(response => response.json()).then(data => {
+                const delay = Math.floor(Math.random() * 1200) + 1000;
+                setTimeout(() => { typingIndicator.style.display = 'none'; chatInput.disabled = false; chatSubmit.disabled = false; displayMessage(data.response || "Sorry, no response from server.", false, data.image || null); chatInput.focus(); }, delay);
+            }).catch(error => { typingIndicator.style.display = 'none'; chatInput.disabled = false; chatSubmit.disabled = false; console.error('Error:', error); displayMessage("⚠️ Error: Could not reach server.", false); });
+        }
+
+        // Events
+        chatInput.addEventListener('input', showSuggestions);
+        chatSubmit.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keyup', e => { if (e.key === 'Enter') sendMessage(); });
+        document.addEventListener('click', e => { if (!suggestionBox.contains(e.target) && e.target !== chatInput) suggestionBox.style.display = 'none'; });
+    </script>
+
+</body>
+
+</html>

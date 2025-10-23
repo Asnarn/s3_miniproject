@@ -1,0 +1,13 @@
+python -m venv venv 
+
+ .\venv\Scripts\activate 
+
+pip install -r requirements.txt 
+
+python manage.py makemigrations
+
+python manage.py migrate
+
+python manage.py runscript load_faqs              ( "knowledge_base.csv" ilu enthu change cheythaalum ithu run cheyyanam and                                                                                                           "knowledge_base.csv" file ilu edit cheyyenanki  ithiltha format keep cheyyanam )
+
+python manage.py runserver

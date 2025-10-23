@@ -1,0 +1,128 @@
+question_text:answer_text:keywords:image
+
+--- 1. GREETINGS AND COLLEGE OVERVIEW ---
+Hello:Welcome to KMEA College Bot! How can I assist you today?:greeting,welcome,start,help,hi:
+Hi there:I’m the KMEA College Bot. Ask me about admissions, courses, fees, or campus facilities.:greeting,hi,welcome,start,help:
+Greetings:Greetings! I can help you with information on KMEA College’s programs and facilities.:greeting,welcome,hi,start,help:
+Welcome:Welcome to KMEA College Bot! I’m here to answer your queries about courses, admissions, and more.:greeting,welcome,start,help,hi:
+Hey:Hey! Looking for details about KMEA College? I’ve got you covered.:greeting,hi,welcome,start,help:
+Hello and welcome:Hello and welcome! Ask me anything about KMEA College’s admissions, fees, or campus facilities.:greeting,welcome,start,help,hi:
+Hii:Hi! I’m your KMEA College Bot guide. Let’s explore our courses, fees, and campus together.:greeting,hi,welcome,start,help:
+Hai:Greetings! Need information about KMEA College? I can help with courses, fees, and admissions.:greeting,welcome,hi,start,help:
+Hi:Welcome! I can provide details on engineering & management courses, campus life, and more.:greeting,welcome,start,help,hi:
+Hey there:Hey there! I’m the KMEA College Bot, ready to assist you with admissions, fees, and facilities.:greeting,hi,welcome,start,help:
+What kind of college is KMEA?:KMEA College is a prominent institution offering B.Tech, M.Tech and MCA programs in engineering and management.:college,overview,BTech,MTech,MCA:
+What courses does KMEA College offer?:Programs include B.Tech, M.Tech, and MCA across various engineering and management disciplines.:courses,programs,degrees:
+Is KMEA recognized by AICTE?:Yes, KMEA College is AICTE-approved and affiliated with APJ Abdul Kalam Technological University (KTU).:AICTE,recognition,affiliation:
+Where is KMEA College located?:The college is located near Aluva, Ernakulam District, Kerala, easily accessible by public transport.:location,address,Kerala,Ernakulam:
+What is the full name of the college?:The full name is KMEA Engineering College.:name,full name:
+What is the full form of KMEA?:The full form is Kerala Muslim Educational Association (KMEA).:name,KMEA:
+What are the college working hours?:Classes run from 9:00 AM to 4:30 PM, Monday to Friday. Administrative offices may vary.:timings,schedule,classes:
+How do I contact the college administration?:Contact details for the Principal, admission cell, and offices are on the college website’s 'Contact Us' page.:contact,phone,email,administration:
+What is the mission of the college?:The mission is to provide quality technical education and instill professional ethics to foster socially responsible engineers and managers.:mission,goal,vision:
+Can I tour the campus before applying?:Yes, campus tours are welcome. Please schedule through the admissions office.:tour,visit,campus:
+
+--- 2. ADMISSIONS AND ELIGIBILITY ---
+How do I apply for B.Tech admission?:Admissions are through the KEAM centralized allotment process conducted by the Commissioner for Entrance Examinations, Kerala.:BTech,admission,KEAM:
+What is the eligibility for B.Tech programs?:Candidates must have passed +2/HSE with PCM and qualified in KEAM.:eligibility,BTech,PCM,HSE:
+Do you offer Lateral Entry admission?:Diploma holders can apply for second-year B.Tech admission via the Lateral Entry Entrance Exam (LET).:Lateral Entry,Diploma,BTech:
+What is the admission process for M.Tech?:Requires a relevant B.Tech degree, often with a valid GATE score.:MTech,admission,GATE:
+Is KEAM mandatory for B.Tech?:Yes, KEAM qualification is required for merit quota B.Tech admission.:BTech,KEAM,mandatory:
+What documents are needed for B.Tech admission?:KEAM score card, allotment memo, +2 mark sheets, Transfer Certificate, and Conduct Certificate.:documents,BTech:
+When does the B.Tech admission process start?:It begins after KEAM results and the Centralized Allotment Process.:BTech,admission,start:
+Can I apply for Management quota seats?:Yes, a limited number of seats are available under the Management Quota. Contact admissions for details.:Management Quota,admission:
+Is there an entrance exam for MCA admission?:MCA admission is based on the Kerala MCA Entrance Exam rank.:MCA,entrance,exam:
+What is the eligibility for MCA?:A bachelor’s degree in any discipline with mathematics at 10+2 or graduation level is required.:MCA,eligibility,criteria:
+What is the duration of the MCA course?:The MCA program is 2 years (4 semesters) full-time.:MCA,duration:
+What subjects are covered in MCA?:Core subjects include Data Structures, Algorithms, Database Management, Web Technologies, and Software Engineering.:MCA,subjects,curriculum:
+What documents are needed for MCA admission?:Entrance exam rank, degree certificate, mark sheets, Transfer Certificate, and Conduct Certificate.:MCA,documents,admission:
+Do you offer part-time MCA courses?:No, only full-time MCA programs are offered.:MCA,part-time,programs:
+How can I check my MCA admission status?:Login to the college online admission portal or check rank list notifications.:MCA,admission,status:
+
+
+--- 3. COURSE DETAILS ---
+What B.Tech branches are offered?:CSE, ECE, EEE, Civil,Fire&Safety,Robotics and Mechanical Engineering.:BTech,branches:
+Do you offer M.Tech in Computer Science?:Yes, with specializations like Cyber Security or AI.:MTech,Computer Science:
+What is the duration of B.Tech?:Four years (eight semesters) full-time.:BTech,duration:
+What is the duration of M.Tech?:Two years (four semesters) full-time.:MTech,duration:
+Is the syllabus available online?:Syllabus is available via KTU or the college website.:syllabus,online,KTU:
+What is the focus of Civil Engineering?:Design, construction, and maintenance of infrastructure like roads, bridges, and buildings.:Civil,CE,focus:
+What labs does ECE have?:DSP Lab, VLSI Lab, and Communication Systems Lab.:ECE,labs,VLSI,DSP:
+Can I change my engineering branch after first year?:Branch changes are restricted by KTU based on performance and seat availability.:change,branch:
+What programming languages are taught in CSE?:Python, Java, C++, data structures, algorithms, and software development.:CSE,programming:
+What is the eligibility for M.Tech in Structural Engineering?:B.Tech in Civil Engineering with minimum GPA, preferably GATE-qualified.:Structural,MTech,eligibility:
+Does the college offer part-time courses?:No, only full-time programs are available.:part-time,courses:
+
+--- 4. FEES AND SCHOLARSHIPS ---
+What is the B.Tech merit seat fee?:Regulated by Kerala Government and FRC.:BTech,fees,Merit,FRC:
+Are there extra charges besides tuition?:Yes, includes KTU fees, exam fees, caution deposit, student activity fees.:extra,charges,fees:
+Are scholarships available for engineering students?:Yes, e.g., E-Grantz, Minority, Merit-Cum-Means.:scholarships,financial aid:
+How to apply for E-Grantz scholarships?:Apply via the official government portal; the college helps with document verification.:E-Grantz,apply,process:
+Can I get a fee concession?:Concessions available for reserved categories or income-based criteria.:fee,concession:
+Is admission fee refundable?:Refund depends on withdrawal time, per KTU/FRC rules.:refund,policy,fees:
+Documents needed for financial aid?:Income certificate, nativity certificate, bank details, caste/community certificate.:documents,financial aid:
+When is the last date to pay fees?:Specified in admission offer letter and academic calendar.:fees,payment,deadline:
+Are installment payments possible?:Semester-wise fees; additional plans discussed with accounts office.:installments,fees:
+Is there a separate exam fee?:Yes, KTU examination fees must be paid per semester.:exam,fees,KTU:
+
+--- 5. HOSTEL AND DEPARTMENT LOCATIONS ---
+Where is the Computer Science department?:Building B with CS department.:CS,department,building B:images/building_b.jpg
+Where is the Robotics department?:Building B, alongside CSE, AI.:Robotics,department,building B:images/building_b.jpg
+Where is Mechanical?:Building C, main hub for B.Tech programs.:Mechanical,department,building C:images/building_c.jpg
+Where is EEE?:Building C.:EEE,department,building C:images/building_c.jpg
+Where is ECE?:Building B.:ECE,department,building B:images/building_b.jpg
+Where is Civil?:Building D, alongside MCA.:Civil,department,building D:images/buildingd.jpg
+Where is MCA?:Building D with alongside Civil Engineering.:MCA,department,building D:images/buildingd.jpg
+Where is the main office?:Building C, includes Principal and administration.:office,building C,administration:images/building_c.jpg
+Where is the Principal’s office?:Building C.:principal,office,building C:images/building_c.jpg
+Where is the girls hostel?:Girls’ Hostels near campus with Wi-Fi, dining, and study rooms.:hostel,residence,facilities:images/hostel.jpg
+Where is the boys hostel?:Boys' Hostel in Building B with Wi-Fi, dining, and study rooms.:hostel,residence,facilities:images/boys_hostel.jpg
+
+--- 6. PLACEMENTS AND CAREER ---
+Placement record?:Strong track record via Placement & Training Cell.:placement,record:
+Is there a Placement & Training Cell?:Yes, manages training, internships, and recruitment.:placement,cell,training:
+Top recruiting companies?:IT (TCS, Infosys, Wipro), Core Engineering, Management firms.:companies,recruiting:
+Highest salary package?:Varies yearly depending on company and program.:salary,highest:
+Average salary for B.Tech?:Depends on branch; competitive packages.:salary,average,BTech:
+Placement training provided?:Soft skills, aptitude, mock interviews, GDs, communication.:training,placement:
+Internship assistance?:P&T Cell helps students find practical internships.:internship,assistance:
+Campus placement start?:Third year for internships, final year for placements.:placement,start,drives:
+Career counseling?:Provided through P&T Cell.:career,counseling:
+Final-year projects industry-related?:Many are guided by industry.:projects,industry:
+Role of ED Club?:Supports startups, mentorship, entrepreneurship.:ED Club,entrepreneurship:
+International placements?:Opportunities via seminars and tie-ups.:international,placements:
+
+--- 7. FACILITIES AND CAMPUS LIFE ---
+Library?:Modern library with books, journals, and digital resources.:library,resources:
+Digital resources in library?:E-journals, e-books, databases.:digital,library:
+Campus Wi-Fi?:Entire campus Wi-Fi-enabled.:Wi-Fi,campus:
+College bus facility?:Yes, covers major routes.:transport,bus:
+Medical facilities?:Basic first aid and nurse supervision.:medical,facilities:
+Sports facilities?:Playground, courts for basketball/volleyball, indoor games.:sports,facilities:
+Annual events?:Arts Fest, Tech Fest, Sports Meet.:events,fests:
+Technical festival?:Tech Fest with competitions, robotics, coding.:technical,fest:
+Technical clubs?:Active departmental clubs for workshops and competitions.:clubs,technical:
+Auditorium?:Equipped for seminars, events, and functions.:auditorium,hall:
+
+--- 8. LABS AND WORKSHOPS ---
+Where is the Linux Lab located?:The Linux Lab is in Building B, 2nd floor near the Computer Science department.:Linux,lab,CSE:
+Where is the CCF1 Lab located?:The CCF1-CCF3 Lab is in Building B 3rd floor.:CCF,lab:
+Where is the Project Lab located?:The Project Lab is in Building B,2nd floor near Linux Lab.:Project,Lab,Linux:
+Where is the Programming Lab located?:The Programming Lab is in Building B,2nd floor near Linux Lab.:Programming,Lab,Linux:
+Where is the Robotics Lab located?:The Robotics Lab is in Building B,1st floor.:Robotics,Lab:
+Where is the CAD Lab located?:The CAD Lab is in Building D,Ground floor.:CAD,Lab:
+
+--- 9. PRINCIPLE & DEPARTMENT HOD'S ---
+Who is the Principal of KMEA?:Dr. Amar Nishad T.M is the Principal at KMEA College.He received his B.Sc. Engineering degree from Kerala University, M.Tech from IIT Kharagpur and Ph. D. from NIT Calicut.He received the prestigious “BEST PRINCIPAL PERFORMANCE AWARD” instituted by the ‘GLOBAL ACHIEVERS FOUNDATION, NEW DELHI’ for recognizing outstanding achievements of personalities of all spheres of life across India.:Principal,KMEA:images/principal_k.png
+Who is the Vice Principal of KMEA?:Dr. Rekha Lakshmanan is the Vice Principal at KMEA College.She did her B. Tech in Computer Science and Engineering from Cochin University of Science and Technology and M. Tech in Digital Image Computing from Computer Science Department, Kerala University Karyavattom. She took her Ph. D in Image Processing from Govt. Model Engineering College, Thrikkakara.She received “Best Presentation Award”, in an international conference, ICAIP, Thailand. She banged “Best paper” award in a national conference, NCEVEM’14 in 2014.:Vice Principal,KMEA:images/vice_principal.jpg
+Who is the Administrative Officer in KMEA?Veena K Viswam is the Administrative Officer in KMEA College.:Administrative Officer,KMEA:images/ao.jpg
+Who is the HOD of Computer Application?:Dr. Benazir K K is the Head of the Department of Master of Computer Application at KMEA College.:HOD,Master of Computer Application,MCA:images/hod_mca.jpg
+Who is the HOD of Computer Science?:Dr. Rafeek T is the Head of the Department of Computer Science at KMEA College.:HOD,Computer Science,CSE:images/hod_cse.webp
+Who is the HOD of Robotics?:Dr Sangeetha is the Head of the Department of Robotics at KMEA College.:HOD,Robotics,RA:images/hod_ra.jpg
+Who is the HOD of Electrical Electronics Engineering?:DR Reena Sebastian is the Head of the Department of Electrical Electronics Engineering at KMEA College.:HOD,Electrical Electronice Engineering ,EEE:images/hod_eee.jpg
+Who is the HOD of Civil Engineering?:Dr Biji C Thomas is the Head of the Department of Civil Engineering at KMEA College.:HOD,CE:images/hod_ce.jpg
+Who is the HOD of Safety and Fire Engineering?:RIJUL M is the Head of the Department of Safety and Fire Engineering at KMEA College.:HOD,Safety and Fire Engineering,SFE:images/hod_sfe.jpg
+Who is the HOD of AI and Data Science?:Abeera VP is the Head of the Department of AI and Data Scinece at KMEA College.:HOD,AI and Data Science:images/hod_ai.jpg
+Who is the HOD of Mechanical Engineering?:Dr Leera Raju is the Head of the Department of Mechanical Engineering at KMEA College.:HOD,Mechanical:images/hod_me.jpg
+Who is the HOD of Basic Science and Humanities?:Bita T Rajendran is the Head of the Department of Basic Science and Humanities at KMEA College.:HOD,Basic Science,BSH:images/hod_bsh.jpg
+Who is the HOD of Physical Education?:Kannan R Ramesh is the Head of the Department of Physical Education at KMEA College.:HOD,Physical Education,PSE,Pysical Education:images/hod_pe.jpg
